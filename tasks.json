@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "dev",
+      "problemMatcher": [],
+      "label": "npm: dev - interview-trainer",
+      "detail": "Runs concurrently backend and frontend dev servers",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      }
+    },
+    {
+      "type": "npm",
+      "script": "install:all",
+      "problemMatcher": [],
+      "label": "npm: install:all - interview-trainer",
+      "detail": "Installs dependencies across root, backend, and frontend folders"
+    }
+  ]
+}

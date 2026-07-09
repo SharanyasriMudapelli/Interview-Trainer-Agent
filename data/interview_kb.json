@@ -1,0 +1,131 @@
+{
+  "guidelines": [
+    {
+      "id": "guide-star-method",
+      "title": "The STAR Method for Behavioral Questions",
+      "category": "Behavioral",
+      "source": "HR Portal & Industry Standards",
+      "content": "When answering behavioral questions, use the STAR format: \n- Situation: Set the scene and give necessary details of your example.\n- Task: Describe what your responsibility was in that situation.\n- Action: Explain exactly what steps you took to address it (focus on YOUR actions, not just the team's).\n- Result: Share the outcomes achieved by your actions. Quantify results where possible (e.g., 'saved 15% development time', 'increased conversion by 4%')."
+    },
+    {
+      "id": "guide-ibm-values",
+      "title": "IBM Interview Guidelines & Tech Expectations",
+      "category": "Corporate Expectations",
+      "source": "IBM Recruitment Guidelines",
+      "content": "IBM values innovation, trust, client success, and systemic thinking. Candidates are expected to:\n- Focus on client-centric problem solving.\n- Demonstrate understanding of scalable architectures, microservices, cloud ecosystems, and artificial intelligence.\n- Explain how they adapt to new technological trends (e.g., quantum computing, generative AI, enterprise hybrid cloud).\n- Show collaboration in multi-disciplinary global squads."
+    },
+    {
+      "id": "guide-amazon-lp",
+      "title": "Amazon Leadership Principles & Ownership",
+      "category": "Corporate Expectations",
+      "source": "Amazon Recruitment Portal",
+      "content": "Amazon interviews heavily test the 16 Leadership Principles. Key principles tested include:\n- Customer Obsession: Leaders start with the customer and work backwards.\n- Ownership: Leaders are owners. They think long term and don't sacrifice long-term value for short-term results.\n- Bias for Action: Speed matters in business. Many decisions and actions are reversible and do not need extensive study.\n- Deliver Results: Leaders focus on the key inputs for their business and deliver them with the right quality and in a timely fashion."
+    },
+    {
+      "id": "guide-google-gca",
+      "title": "Google General Cognitive Ability & Googliness",
+      "category": "Corporate Expectations",
+      "source": "Google Careers Portal",
+      "content": "Google assesses candidates across four primary dimensions:\n- Role-Related Knowledge (RRK): Tech skills and domain expertise.\n- General Cognitive Ability (GCA): How you process information, solve complex problems, and make decisions under uncertainty.\n- Leadership: How you influence others, step up in ambiguous situations, and drive consensus.\n- Googliness: Cultural alignment, thriving in ambiguity, feedback receptiveness, intellectual humility, and ethical decision-making."
+    },
+    {
+      "id": "guide-soft-skills-delivery",
+      "title": "Effective Soft Skills & Executive Presence",
+      "category": "Soft Skills",
+      "source": "Professional Network Insights",
+      "content": "Successful soft skill delivery includes:\n- Structured communication: State your bottom line or main thesis first, then drill down into details (Pyramid Principle).\n- Confidence and Tone: Speak with moderate pacing, avoid fillers (um, like, ah), and maintain a conversational yet professional tone.\n- Active listening: Address the exact question asked; ask clarifying questions if the prompt is ambiguous."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-swe-tech-1",
+      "role": "Software Engineer",
+      "category": "Technical",
+      "experience": "Junior",
+      "question": "Can you explain the difference between relational (SQL) and non-relational (NoSQL) databases, and when you would choose one over the other?",
+      "model_answer": "SQL databases are relational, table-based, and have predefined schemas. They support ACID properties out of the box and are excellent for complex queries and transaction-heavy applications (e.g., banking systems). NoSQL databases are non-relational, document- or key-value-based, with dynamic schemas. They scale horizontally very well and are ideal for unstructured data, real-time caching, or high-throughput write operations (e.g., social feeds, IoT data streams). I would choose SQL if consistency and complex joins are critical, and NoSQL if we require high write speeds, horizontal scaling, and flexible schemas.",
+      "evaluation_rubric": "Look for: schema design differences, scaling methods (vertical vs horizontal), data structure (tables vs JSON/documents/key-value), ACID compliance, and clear, structured trade-off reasoning.",
+      "company_context": "Standard Technical Screening"
+    },
+    {
+      "id": "q-swe-tech-2",
+      "role": "Software Engineer",
+      "category": "Technical",
+      "experience": "Mid",
+      "question": "How would you design a rate limiter for a public-facing API to prevent abuse or denial-of-service attacks?",
+      "model_answer": "To design a rate limiter, we can use a token bucket or leaking bucket algorithm, or a sliding window log. For standard distributed systems, a Token Bucket using Redis is highly effective. The key-value store would store the client's identifier (like IP or API key) as the key, alongside the current token count and last updated timestamp. When a request comes in, we calculate the tokens to add based on elapsed time, check if tokens > 0, decrement if so and allow the request, or reject it with an HTTP 429 Too Many Requests if not. To optimize, we run this check in an API Gateway layer or reverse proxy like Nginx or AWS API Gateway to protect the core backend services from ever receiving the request.",
+      "evaluation_rubric": "Look for: choice of algorithm (token bucket, sliding window), data storage selection (Redis/in-memory), distributed rate-limiting issues (race conditions/locks), API status code (HTTP 429), and architectural placement (API Gateway).",
+      "company_context": "System Design Interview"
+    },
+    {
+      "id": "q-swe-tech-3",
+      "role": "Software Engineer",
+      "category": "Technical",
+      "experience": "Senior",
+      "question": "We have a monolithic application experiencing database bottlenecks under heavy write loads. How would you diagnose, refactor, and migrate this system to a scale-out architecture?",
+      "model_answer": "First, I would diagnose the issue using database APM tools to profile queries, check index usage, lock contention, and connection pool exhaustion. To solve write bottlenecks in a monolith: 1) Optimize queries and add appropriate indexes. 2) Introduce write connection pools and caching layers. If writes remain a bottleneck, I would refactor by introducing database sharding (partitioning data horizontally by a shard key) or splitting the monolith into domain-specific microservices with their own isolated database instances (Database-per-Service pattern). During migration, to prevent downtime, I would use a double-write pattern: write to both databases, run a background sync tool to backfill historical records, verify data integrity, and eventually switch read traffic to the new cluster before decommissioning the monolith database.",
+      "evaluation_rubric": "Look for: diagnostics (APM, profiling, indexing), database scaling strategies (read replicas vs write-sharding), architectural design (microservices, database isolation), and zero-downtime migration strategy (double-write, data sync, verification).",
+      "company_context": "Architectural Design Interview"
+    },
+    {
+      "id": "q-swe-beh-1",
+      "role": "Software Engineer",
+      "category": "Behavioral",
+      "experience": "All",
+      "question": "Tell me about a time when you had a disagreement with a technical decision made by a peer or manager. How did you handle it?",
+      "model_answer": "In my previous project, a senior engineer proposed using a graph database for a new messaging feature. I believed a standard relational database with index optimization was sufficient and less risky because our team lacked graph database experience. To resolve this, instead of arguing, I created a quick benchmark script and prototype modeling our schema on both PostgreSQL and a graph DB. I showed that Postgres met all performance metrics with 50% less setup complexity. I presented this comparison in a design review, highlighting developer onboarding speed. The peer appreciated the concrete data, and we agreed to go with PostgreSQL, saving weeks of implementation time.",
+      "evaluation_rubric": "Look for: STAR method compliance (Situation, Task, Action, Result), data-driven decision-making, professional conflict resolution, respect for colleagues, willingness to compromise, and a positive business outcome.",
+      "company_context": "Google Googliness / Amazon Disagree and Commit"
+    },
+    {
+      "id": "q-pm-tech-1",
+      "role": "Product Manager",
+      "category": "Technical",
+      "experience": "Mid",
+      "question": "How would you define the success metrics for a new feature launch in a workspace collaboration tool (like Slack or Microsoft Teams)?",
+      "model_answer": "I would structure success metrics using the HEART framework: Happiness, Engagement, Adoption, Retention, and Task Success. For a new workspace feature: 1) Adoption: % of active organizations that enabled the feature within the first 30 days. 2) Engagement: Daily active users using the feature, and average frequency of use. 3) Task Success: Time to complete the task using the feature versus the old workaround, and error rates. 4) Retention: % of users who return to use the feature in week 2 and week 4. 5) Business Impact (North Star): How this correlates with user churn reduction and upgrade conversion rates. I would set up telemetry to track these and compare against a control group via a phased roll-out.",
+      "evaluation_rubric": "Look for: metric frameworks (HEART, AARRR), specific product-oriented metrics (Adoption, Retention, Task completion), North Star connection, and execution details (phased roll-out, telemetry/analytics).",
+      "company_context": "Product Metrics and Strategy"
+    },
+    {
+      "id": "q-pm-beh-1",
+      "role": "Product Manager",
+      "category": "Behavioral",
+      "experience": "Senior",
+      "question": "Describe a situation where you had to make a tough decision to cut a highly anticipated feature from the product roadmap due to resource constraints. How did you align stakeholders?",
+      "model_answer": "We were building an e-commerce platform and had planned to launch an AI-driven product recommendation engine. Weeks before launch, two backend engineers left the team, and we were falling behind. I had to decide whether to delay the entire platform launch or cut the recommendation feature. I analyzed our data and found that core checkout functionality was our primary launch driver, while recommendations could be phased in post-launch without affecting primary transactions. I held a alignment meeting with the sales and marketing stakeholders. I presented this trade-off clearly, showing that launching on-time with standard recommendations preserved 90% of checkout value, whereas delaying would cost us $50k in delayed revenue. They agreed, and we successfully launched on time. We shipped the AI recommendations two months later.",
+      "evaluation_rubric": "Look for: prioritization criteria (business value vs launch timelines), empirical trade-off analysis, stakeholder management, communication clarity, ownership, and strategic compromise.",
+      "company_context": "Product Leadership"
+    },
+    {
+      "id": "q-da-tech-1",
+      "role": "Data Analyst",
+      "category": "Technical",
+      "experience": "Junior",
+      "question": "What is the difference between inner, outer, left, and right joins in SQL, and when would you use a window function?",
+      "model_answer": "SQL joins combine columns from tables: Inner Join returns records with matching keys in both tables; Left Join returns all records from the left table and matched records from the right (non-matches result in NULLs); Right Join does the reverse; Outer Join returns all records when there is a match in either table. I would use a Window Function (like ROW_NUMBER(), SUM() OVER, or LEAD/LAG) when I need to perform calculations across a set of table rows related to the current row, without collapsing the rows into a single output group like GROUP BY does. For example, window functions are ideal for calculating running totals, moving averages, or ranking items within categories.",
+      "evaluation_rubric": "Look for: clear definitions of SQL joins, NULL handling in outer joins, distinction between window functions and GROUP BY, and practical examples of window functions.",
+      "company_context": "SQL & Analytics Screening"
+    },
+    {
+      "id": "q-ux-tech-1",
+      "role": "UX Designer",
+      "category": "Technical",
+      "experience": "Senior",
+      "question": "How do you approach designing for accessibility (WCAG 2.1 compliance) in a complex, data-rich SaaS dashboard?",
+      "model_answer": "Designing for WCAG 2.1 compliance in a data dashboard involves several key areas: 1) Color Contrast: Ensure all text and charts have a minimum contrast ratio of 4.5:1 (AA standard). Don't rely solely on color to convey information; use patterns, textures, and clear labels in charts. 2) Keyboard Navigation: Ensure all interactive graphs, dropdowns, and filters are fully focusable and operable via keyboard, using logical tab orders. 3) Screen Readers: Use proper semantic HTML, ARIA landmarks, and aria-live regions to announce real-time data updates or loaded graphs. 4) Responsive Reflow: Ensure the dashboard remains usable at 400% zoom without horizontal scrolling. I test these using automated tools (Axe, Lighthouse) and conduct manual keyboard testing and screen reader checks with users.",
+      "evaluation_rubric": "Look for: WCAG levels (AA/AAA), color contrast, keyboard tab order, ARIA attributes, non-color visual indicators, accessibility testing tools, and design empathy.",
+      "company_context": "Design System and Usability"
+    },
+    {
+      "id": "q-all-hr-1",
+      "role": "All Roles",
+      "category": "Soft Skills",
+      "experience": "All",
+      "question": "Why do you want to work for our company, and what are your long-term career goals?",
+      "model_answer": "I have been following your company's growth, particularly your recent initiatives in building developer tools and integrating AI to streamline workflows. This directly aligns with my passion for creating developer-focused, efficient solutions. In the short term, I want to bring my background in software design to help your team scale the cloud dashboard and improve performance. In the long term, my goal is to grow into an engineering lead, helping steer technical architecture while mentoring junior engineers. I believe this role provides the perfect environment to make an impact while continuously learning from a highly collaborative team.",
+      "evaluation_rubric": "Look for: specific company research/knowledge, alignment of personal goals with company mission, clear short-term vs long-term planning, and passion/enthusiasm.",
+      "company_context": "Standard HR Screening"
+    }
+  ]
+}
